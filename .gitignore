@@ -20,7 +20,9 @@ htmlcov/
 *.db
 *.sqlite3
 /data/
-storage/
+# Uploaded files only. A bare "storage/" also hid the source package app/infrastructure/storage.
+/backend/storage/
+/storage/
 
 # Node / Next.js
 node_modules/

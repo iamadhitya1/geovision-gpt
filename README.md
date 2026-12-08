@@ -60,7 +60,7 @@ gh release download v1.0-trained-models --dir backend\checkpoints --pattern "*.p
 
 The last command opens the app at <http://localhost:3000> after about 40 seconds. Requires:
 Python 3.11 with [uv](https://docs.astral.sh/uv/) installed, Node.js 20+, and the
-[GitHub CLI](https://cli.github.com/) (`gh`) signed in with access to this private repo.
+[GitHub CLI](https://cli.github.com/) (`gh`) signed in.
 No GPU is needed to run the app — only for retraining (see [`ml/README.md`](ml/README.md)).
 
 The first launch also needs internet briefly: the model downloads two small pretrained
@@ -97,6 +97,28 @@ CLIPSeg weights can't be fetched (offline, first use), water highlights return a
 highlighting off entirely, set `GVG_SEGMENTATION_ENABLED=false`; to stop it using the internet
 for map data, set `GVG_MAP_DATA_ENABLED=false`.
 
+### Gujarat-tuned models and other extra checkpoints
+
+The release `v1.1-extra-models` holds the Gujarat-tuned models, the extra training seeds and the
+evaluation result files. To run the app with the Gujarat models, download them:
+
+```powershell
+gh release download v1.1-extra-models --dir backend\checkpoints --pattern "*gujarat.pt"
+```
+
+Then create `backend/.env` containing:
+
+```
+GVG_VQA_CHECKPOINT_ELEMENTWISE_PATH=./checkpoints/xcit_nano_elementwise_gujarat.pt
+GVG_VQA_CHECKPOINT_CROSS_ATTENTION_PATH=./checkpoints/xcit_nano_cross_attention_gujarat.pt
+```
+
+Optional Earth Engine imagery: install the `earth-engine` extra, run `earthengine authenticate`, and
+add `GVG_EARTH_ENGINE_PROJECT=<your Google Cloud project id>` to the same file.
+
+The Gujarat tile set is not published here. `backend/scripts/gujarat_tiles.py` rebuilds it from
+Earth Engine.
+
 ## Status
 
 | Track | Scope | Status |
@@ -130,9 +152,6 @@ new device" above pulls from — kept in step with the cluster after each result
 whatever's currently in `backend/checkpoints/` on a given machine. To retrain from scratch,
 see [`ml/README.md`](ml/README.md); the downloaded datasets (RSVQA-LR and RSVQA-HR) aren't
 stored here either — that doc explains where to fetch them.
-
-Note: this repository is private. It names the institute in a few places (this README, the ml
-README, the report generator), so remove those first if you ever make it public.
 
 ## Backend only, no frontend (API via /docs)
 
@@ -378,3 +397,7 @@ Built by [M. Adhitya](https://iamadhitya.vercel.app) · [LinkedIn](https://www.l
 
 Academic project. Datasets retain their own licences (EarthVQA, BigEarthNet, EuroSAT,
 RESISC45, LoveDA, Sentinel-2/Copernicus, OpenStreetMap).
+
+## Licence
+
+All rights reserved. See [LICENSE](LICENSE).
